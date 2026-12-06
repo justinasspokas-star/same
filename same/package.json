@@ -1,0 +1,13 @@
+{
+  "name": "same-game-mvp",
+  "version": "0.1.1",
+  "private": true,
+  "description": "Two-player secret thought game",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test smoke.test.js"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}
