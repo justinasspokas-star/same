@@ -70,3 +70,6 @@ Emoji Mode now offers Random plus all eleven existing categories, in the same se
 
 ## Quick Match retired
 Quick Match is no longer available. Standard online games use five rounds; Daily Challenge remains a single-card local game and Custom Cards may contain one to five questions. Existing XP, records and unlocked achievements are retained; Explorer now requires the six remaining modes.
+
+## Expanded answer equivalence
+Common English/Spanish diminutives, synonyms, regional terms, plurals and abbreviations map to explicit concepts (dog/doggy/doggie/perrito). Distinct answers such as dog/puppy, dog/hot dog and cat/kitten remain separate. This is a conservative dictionary, not unrestricted semantic AI. Emoji matches are unchanged.
