@@ -49,3 +49,6 @@ The result displays a game-only coincidence percentage (not psychological compat
 
 ## Social polish
 Optional predictions appear in 20% of eligible five-card typing/emoji games (one round only). They never block reveals or affect XP. Crazy Card replaces a middle prompt in 30% of random classic games, preserving the existing final Mystery Card and scoring. Nicknames are optional, local or shared inside private rooms; online reactions are visible to the other player via state polling and reset each round. No names or reactions are persisted on the server after room expiry. No external services.
+
+## Friendship challenges and wardrobe
+Five shareable public themed challenges ask players to aim for five matches. Challenge links open a themed landing screen, then the standard five-round typing setup; they are not private room invitations or global leaderboard entries. The theme can still be changed in setup. Seven cosmetic looks (including Classic) can be equipped locally once XP thresholds are met; unlocking never spends XP and does not change scoring. Existing XP qualifies, no purchases or server persistence. New look notices appear when completed games cross a threshold.
