@@ -52,3 +52,6 @@ Optional predictions appear in 20% of eligible five-card typing/emoji games (one
 
 ## Friendship challenges and wardrobe
 Five shareable public themed challenges ask players to aim for five matches. Challenge links open a themed landing screen, then the standard five-round typing setup; they are not private room invitations or global leaderboard entries. The theme can still be changed in setup. Seven cosmetic looks (including Classic) can be equipped locally once XP thresholds are met; unlocking never spends XP and does not change scoring. Existing XP qualifies, no purchases or server persistence. New look notices appear when completed games cross a threshold.
+
+## Session resilience
+The host's private room URL is now retained in the address bar, enabling refresh recovery in the same browser tab using its saved session token. Starting a local game clears that room URL. Expired or invalid online sessions stop polling and show a restart screen; delayed room creation/join responses are ignored after navigation. Server restarts still remove in-memory rooms.
