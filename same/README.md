@@ -40,3 +40,6 @@ The former animal pet is replaced by four original lightweight SVG brain variant
 
 ## Emoji Match, personal records and share cards
 Emoji Match offers five secret-choice rounds from 20 cards with eight choices each, online or pass-and-play. Server validates choices and compares exact emoji strings. Local records track best classic/quick/emoji XP, best streak and perfect five-card games from this update onward. The score card exports a 1080×1920 story or 1080×1080 square PNG, with aggregate results and public URL only, never private answers or room tokens. Native sharing depends on browser support; PNG download and copy link are alternatives. No database or paid APIs.
+
+## More game modes
+Mind Reader alternates the actual-answer player and the guessing player over five rounds, drawn from 30 prompts, on one or two devices. Correct predictions earn 150 XP without mystery or combo bonuses. Custom Cards accepts one to five distinct questions, maximum 120 characters each, on one or two devices. Custom prompts are visible to both players but their answers remain secret until reveal. Party Mode is a separate five-round pass-and-play mode for 3–8 players on one device; each matching pair earns one party point per player. Party scores are not added to XP or persistent records. Mind Reader and Custom Cards have separate local records. No extra services or database.
