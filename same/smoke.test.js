@@ -2,6 +2,9 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {spawn}=require('node:child_process');
 const net=require('node:net');
+const matchThoughts=require('./match.js');
+const matchingCases=[["banana","banan",true],["basket","basketball",true],["Bananas","banana",true],["basket ball","basketball",true],["basetball","basketball",false],["piza","pizza",true],["PIZZA!","pizza",true],["gray","grey",true],["dog","dogs",true],["horse","house",false],["cat","bat",false],["pear","peach",false],["apple","apply",false],["pizza","pasta",false],["Austria","Australia",false],["Sweden","Switzerland",false],["1","one",true],["1","10",false],["not pizza","pizza",false],["beach","peach",false],["chiken","chicken",true],["chocolat","chocolate",true],["football","american football",false],["","",false],["basketball","basketbal",true]];
+test('smart matching: typos, aliases, plurals and distinct concepts',()=>{for(const [a,b,expected] of matchingCases){assert.equal(matchThoughts(a,b),expected,`${a} / ${b}`);assert.equal(matchThoughts(b,a),expected,`${b} / ${a}`)}});
 test('private multiplayer: five rounds, secrecy and correct scoring',async()=>{
  const socket=net.createServer();await new Promise(r=>socket.listen(0,'127.0.0.1',r));const port=socket.address().port;await new Promise(r=>socket.close(r));
  const child=spawn(process.execPath,['server.js'],{env:{...process.env,PORT:String(port)},stdio:['ignore','pipe','pipe']});
@@ -9,14 +12,14 @@ test('private multiplayer: five rounds, secrecy and correct scoring',async()=>{
  await new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('server did not start')),5000);child.stdout.once('data',()=>{clearTimeout(t);resolve()});child.once('error',reject);child.once('exit',()=>reject(Error('server exited')))});
  const url=`http://127.0.0.1:${port}`;
  const post=async(action,body={})=>{const r=await fetch(`${url}/api/${action}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return [r.status,await r.json()]};
- assert.equal((await fetch(url+'/health')).status,200);assert.equal((await fetch(url+'/')).status,200);assert.equal((await fetch(url+'/hero.webp')).status,200);
+ assert.equal((await fetch(url+'/health')).status,200);assert.equal((await fetch(url+'/')).status,200);assert.equal((await fetch(url+'/hero.webp')).status,200);assert.equal((await fetch(url+'/match.js')).status,200);
  const [status,a]=await post('create');assert.equal(status,200);const room=a.room;const [,b]=await post('join',{room});const call=(action,token,extra={})=>post(action,{room,token,...extra});
  assert.equal((await post('join',{room}))[0],409);assert.equal((await call('state','wrong'))[0],403);
  for(let round=0;round<5;round++){
-  const [,s1]=await call('answer',a.token,{round,answer:'Pizza'});assert.equal(s1.ownReady,true);assert.equal(s1.otherAnswer,undefined);
+  const [,s1]=await call('answer',a.token,{round,answer:['banana','basket','Pizza','gray','Pizza'][round]});assert.equal(s1.ownReady,true);assert.equal(s1.otherAnswer,undefined);
   const [,s2]=await call('state',b.token);assert.equal(s2.otherAnswer,undefined);assert.equal(s2.otherReady,true);
   const [,s3]=await call('reveal',b.token,{round});assert.equal(s3.phase,'answer');
-  const [,ready]=await call('answer',b.token,{round,answer:round===4?'Pasta':'pizza'});assert.equal(ready.phase,'ready');assert.equal(ready.otherAnswer,undefined);
+  const [,ready]=await call('answer',b.token,{round,answer:['banan','basketball','pizza','grey','Pasta'][round]});assert.equal(ready.phase,'ready');assert.equal(ready.otherAnswer,undefined);
   const [,revealed]=await call('reveal',a.token,{round});assert.equal(revealed.phase,'revealed');assert.equal(revealed.match,round!==4);assert.equal(revealed.points,round===4?0:100);
   const [,repeat]=await call('reveal',b.token,{round});assert.equal(repeat.score,revealed.score);
   await call('next',a.token,{round});const [,next]=await call('next',b.token,{round});assert.equal(next.phase,round===4?'end':'answer');if(round===4){assert.equal(next.score,400);assert.equal(next.matches,4)}

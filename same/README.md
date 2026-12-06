@@ -9,7 +9,7 @@ English-first responsive web game based on the approved purple/mint brain mascot
 4. For phones on the same Wi-Fi, open `http://YOUR_COMPUTER_LAN_IP:3000` (allow port 3000 through the firewall if necessary). Share the link using that address, not localhost. For remote phones, deploy this Node server to a public HTTPS host and share the public link.
 
 ## Included
-Five-question games, 25 English prompts, private room links, server-side hidden answers until reveal, case/accent-insensitive exact matching, 100 XP per match, optional local emoji reactions, results sharing, local progress and pet evolution, and a one-question daily local challenge. No registration required. The 60-second label is an approximate duration, not a countdown or limit.
+Five-question games, 25 English prompts, private room links, server-side hidden answers until reveal, shared smart matching (case, accents, common plurals, aliases and conservative single-edit typo detection against a built-in vocabulary), 100 XP per match, optional local emoji reactions, results sharing, local progress and pet evolution, and a one-question daily local challenge. No registration required. The 60-second label is an approximate duration, not a countdown or limit.
 
 ## Limitations
 This is a development prototype, not a production-ready public service. The server holds rooms in memory for up to two hours after activity; restarts erase rooms. One Node process is needed (no horizontal scaling). Local progress is device-specific, not synced or per-friend. No real global statistics, rare matches, AI matching, remote reactions, accounts, analytics, PWA installation, or database yet. A player with an invite link can join an empty seat; no recovery after losing the session token. Both players advance a round. Production needs rate limits, privacy policy, accessibility/security review, persistent database and deployment. The standalone HTML demo supports same-device play only; use the project server for online play.
@@ -19,3 +19,6 @@ Create a GitHub repository called `same-game`, upload these files at its root, t
 
 ## Automated checks
 `npm test` checks assets, health, two-player join, rejection of additional players and invalid tokens, answer secrecy, early reveal rejection, scoring, repeat reveal and completion of five rounds.
+
+## Smart matching
+Both online and local games use `match.js`. Recognized aliases and simple unambiguous typos count as full matches (100 XP). This is a deterministic English-first dictionary, not AI; unknown synonyms or more complex phrases may not match. Original answers remain visible exactly as submitted.
