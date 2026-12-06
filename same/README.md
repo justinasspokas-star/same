@@ -31,3 +31,6 @@ A shared 300-question catalogue powers local, online and daily games. Five quest
 
 ## Mobile reveal experience
 Both local and online results now include an optional-to-skip 1.8-second visual 3–2–1 countdown, live round XP, matching-card emphasis and a final match-count meter. Reduced-motion mode skips the countdown. Online clients animate on receiving the revealed state; their countdown timing can differ by network latency/polling. No database or account changes. Final meter shows total matches rather than round order.
+
+## Quick Match, combos and Mystery Card
+Choose one card or five cards, on one device or two. Each matching answer earns 100 base XP. The fifth card in a classic game earns double base XP if matched; three consecutive matches earn an additional 200 XP once per streak (a miss resets the streak). A perfect five earns 800 XP. Quick Match and Daily Challenge have no mystery card or combo. Shared scoring rules run on both client and server. No database or paid API required.
