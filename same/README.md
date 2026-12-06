@@ -37,3 +37,6 @@ Choose one card or five cards, on one device or two. Each matching answer earns 
 
 ## Brain collection
 The former animal pet is replaced by four original lightweight SVG brain variants: Baby Brain (0 XP), Cool Brain (500 XP), Super Brain (2,000 XP), Legendary Brain (5,000 XP). Existing local XP carries over automatically. An evolution notice appears after a completed game crosses a threshold; the collection displays locked/unlocked stages and the next XP goal. Progress remains browser-local and is not shared or synchronized across devices. No database or paid API required. The existing homepage hero artwork remains unchanged.
+
+## Emoji Match, personal records and share cards
+Emoji Match offers five secret-choice rounds from 20 cards with eight choices each, online or pass-and-play. Server validates choices and compares exact emoji strings. Local records track best classic/quick/emoji XP, best streak and perfect five-card games from this update onward. The score card exports a 1080×1920 story or 1080×1080 square PNG, with aggregate results and public URL only, never private answers or room tokens. Native sharing depends on browser support; PNG download and copy link are alternatives. No database or paid APIs.
