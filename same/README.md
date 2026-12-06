@@ -22,3 +22,6 @@ Create a GitHub repository called `same-game`, upload these files at its root, t
 
 ## Smart matching
 Both online and local games use `match.js`. Recognized aliases and simple unambiguous typos count as full matches (100 XP). This is a deterministic English-first dictionary, not AI; unknown synonyms or more complex phrases may not match. Original answers remain visible exactly as submitted.
+
+## Writing assistance
+The secret-answer field supports device spellcheck and autocorrect where available. A single optional suggestion appears for recognizable typos or unambiguous partial words of at least four letters. The suggestion is based solely on the player's own input and a built-in English-first vocabulary, never on a prompt, other players' answers or popularity. Players may ignore it. No external spelling API or answer history is used by this feature.

@@ -225,7 +225,23 @@ super strength
   if(a.length===b.length){let d=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i])d.push(i);return d.length===1||(d.length===2&&d[1]===d[0]+1&&a[d[0]]===b[d[1]]&&a[d[1]]===b[d[0]]);}
   if(a.length>b.length)[a,b]=[b,a];let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(i)===b.slice(i+1);
  }
- return function matchThoughts(left,right){
+ const knownTypos=new Map([['banan','banana']]);
+ function suggestThought(value){
+  const raw=String(value??'').trim();
+  if(!/^[a-z]{4,60}$/i.test(raw))return '';
+  const word=raw.toLowerCase();
+  if(knownTypos.has(word))return knownTypos.get(word);
+  if(aliases.has(word)||protectedWords.has(word))return '';
+  const corrections=new Set(), completions=new Set();
+  for(const [entry,concept] of aliases){
+   if(!/^[a-z]{5,}$/.test(entry)||!/^[a-z]+$/.test(concept))continue;
+   if(oneEdit(entry,word))corrections.add(concept);
+   if(entry.startsWith(word)&&entry.length>word.length&&entry.length-word.length<=4)completions.add(concept);
+  }
+  const options=new Set([...corrections,...completions]);
+  return options.size===1?[...options][0]:'';
+ }
+ function matchThoughts(left,right){
   const a=norm(left),b=norm(right);if(!a||!b)return false;if(a===b)return true;
   const x=aliases.get(a),y=aliases.get(b);
   if(x&&y)return x===y;
@@ -236,6 +252,8 @@ super strength
   for(const [word,concept] of aliases){if(/^[a-z]{5,}$/.test(word)&&oneEdit(word,unknown))possible.add(concept);}
   return possible.size===1&&possible.has(target)&&known.length>=4;
  }
+ matchThoughts.suggest=suggestThought;
+ return matchThoughts;
 })();
 if(typeof module==='object'&&module.exports)module.exports=matchThoughts;else root.matchThoughts=matchThoughts;
 })(typeof globalThis==='object'?globalThis:this);
