@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='same-pwa-v1';
-const ASSETS=["/","/index.html","/hero.webp","/match.js","/prompts.js","/rules.js","/mascot.js","/extras.js","/modes.js","/connection.js","/social.js","/collectibles.js","/i18n.js","/pwa.js","/manifest.webmanifest","/icon-192.png","/icon-512.png","/apple-touch-icon.png"];
+const CACHE='same-pwa-v2';
+const ASSETS=["/","/index.html","/hero.webp","/match.js","/prompts.js","/rules.js","/mascot.js","/extras.js","/modes.js","/connection.js","/social.js","/collectibles.js","/i18n.js","/pwa.js","/manifest.webmanifest","/brain-192.png","/brain-512.png","/brain-apple-180.png"];
 const PATHS=new Set(ASSETS);
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(path=>new Request(path,{cache:'reload'})))));
