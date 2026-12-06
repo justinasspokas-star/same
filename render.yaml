@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: same-game
+    runtime: node
+    plan: free
+    rootDir: same
+    buildCommand: npm ci && npm test
+    startCommand: npm start
+    healthCheckPath: /health
+    numInstances: 1
