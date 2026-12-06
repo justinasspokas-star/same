@@ -34,3 +34,6 @@ Both local and online results now include an optional-to-skip 1.8-second visual 
 
 ## Quick Match, combos and Mystery Card
 Choose one card or five cards, on one device or two. Each matching answer earns 100 base XP. The fifth card in a classic game earns double base XP if matched; three consecutive matches earn an additional 200 XP once per streak (a miss resets the streak). A perfect five earns 800 XP. Quick Match and Daily Challenge have no mystery card or combo. Shared scoring rules run on both client and server. No database or paid API required.
+
+## Brain collection
+The former animal pet is replaced by four original lightweight SVG brain variants: Baby Brain (0 XP), Cool Brain (500 XP), Super Brain (2,000 XP), Legendary Brain (5,000 XP). Existing local XP carries over automatically. An evolution notice appears after a completed game crosses a threshold; the collection displays locked/unlocked stages and the next XP goal. Progress remains browser-local and is not shared or synchronized across devices. No database or paid API required. The existing homepage hero artwork remains unchanged.

@@ -5,6 +5,8 @@ const net=require('node:net');
 const matchThoughts=require('./match.js');
 const prompts=require('./prompts.js');
 const rules=require('./rules.js');
+const mascot=require('./mascot.js');
+test('mascot evolution boundaries and progress',()=>{for(const [xp,index] of [[0,0],[499,0],[500,1],[1999,1],[2000,2],[4999,2],[5000,3],[99999,3],[-1,0]])assert.equal(mascot.stage(xp),index);assert.equal(mascot.meter(250).percent,50);assert.equal(mascot.meter(1250).remaining,750);assert.equal(mascot.meter(5000).percent,100);assert.equal(new Set(mascot.stages.map((_,i)=>mascot.art(i))).size,4)});
 test('scoring: combo, final mystery card, reset and quick match',()=>{let streak=0,total=0;for(let i=0;i<5;i++){const r=rules.scoreRound(true,streak,i,5);streak=r.streak;total+=r.points;assert.equal(r.points,[100,100,300,100,200][i]);}assert.equal(total,800);assert.equal(rules.scoreRound(false,2,4,5).streak,0);assert.equal(rules.scoreRound(true,0,0,1).points,100)});
 test('300 unique universal prompts',()=>{assert.equal(prompts.length,300);assert.equal(new Set(prompts).size,300);assert.ok(prompts.every(p=>typeof p==='string'&&p.endsWith('.')))});
 const matchingCases=[["banana","banan",true],["basket","basketball",true],["Bananas","banana",true],["basket ball","basketball",true],["basetball","basketball",false],["piza","pizza",true],["PIZZA!","pizza",true],["gray","grey",true],["dog","dogs",true],["horse","house",false],["cat","bat",false],["pear","peach",false],["apple","apply",false],["pizza","pasta",false],["Austria","Australia",false],["Sweden","Switzerland",false],["1","one",true],["1","10",false],["not pizza","pizza",false],["beach","peach",false],["chiken","chicken",true],["chocolat","chocolate",true],["football","american football",false],["","",false],["basketball","basketbal",true]];
@@ -17,7 +19,7 @@ test('private multiplayer: five rounds, secrecy and correct scoring',async()=>{
  await new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('server did not start')),5000);child.stdout.once('data',()=>{clearTimeout(t);resolve()});child.once('error',reject);child.once('exit',()=>reject(Error('server exited')))});
  const url=`http://127.0.0.1:${port}`;
  const post=async(action,body={})=>{const r=await fetch(`${url}/api/${action}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return [r.status,await r.json()]};
- assert.equal((await fetch(url+'/health')).status,200);assert.equal((await fetch(url+'/')).status,200);assert.equal((await fetch(url+'/hero.webp')).status,200);assert.equal((await fetch(url+'/match.js')).status,200);assert.equal((await fetch(url+'/prompts.js')).status,200);assert.equal((await fetch(url+'/rules.js')).status,200);
+ assert.equal((await fetch(url+'/health')).status,200);assert.equal((await fetch(url+'/')).status,200);assert.equal((await fetch(url+'/hero.webp')).status,200);assert.equal((await fetch(url+'/match.js')).status,200);assert.equal((await fetch(url+'/prompts.js')).status,200);assert.equal((await fetch(url+'/rules.js')).status,200);assert.equal((await fetch(url+'/mascot.js')).status,200);
  const [status,a]=await post('create');assert.equal(status,200);const room=a.room;const [,b]=await post('join',{room});const call=(action,token,extra={})=>post(action,{room,token,...extra});
  assert.equal((await post('join',{room}))[0],409);assert.equal((await call('state','wrong'))[0],403);
  for(let round=0;round<5;round++){
