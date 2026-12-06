@@ -14,7 +14,7 @@ const achievements=Object.freeze([
 ['brain','🧠','Brain Master','Earn 5,000 XP',s=>s.xp>=5000],
 ['twins','💎','Twin Minds','Get 100 matches',s=>s.matches>=100],
 ['party','🎉','Party Star','Finish a party with a positive top score',s=>s.partyStar],
-['explorer','🌍','Explorer','Complete all seven modes',s=>['classic','quick','emoji','daily','mind','custom','party'].every(k=>s.modes.includes(k))],
+['explorer','🌍','Explorer','Complete all six modes',s=>['classic','emoji','daily','mind','custom','party'].every(k=>s.modes.includes(k))],
 ['legend','👑','Legend','Complete 100 XP games',s=>s.games>=100]
 ]);
 function unlocked(state){return achievements.filter(a=>a[4](state)).map(a=>a[0])}

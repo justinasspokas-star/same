@@ -29,9 +29,9 @@ function pickEmoji(count=5,previous=[],random=Math.random,theme='random'){
  for(const q of all){if(!selected.includes(q))selected.push(q);if(selected.length===count)break}return selected;
 }
 function records(old,game){
- const r=Object.assign({bestClassic:0,bestQuick:0,bestEmoji:0,bestMind:0,bestCustom:0,bestStreak:0,perfectGames:0},old||{});
+ const r=Object.assign({bestClassic:0,bestEmoji:0,bestMind:0,bestCustom:0,bestStreak:0,perfectGames:0},old||{});
  const changed=[];
- const key=game.kind==='mind'?'bestMind':game.kind==='custom'?'bestCustom':game.kind==='emoji'?'bestEmoji':game.kind==='classic'?'bestClassic':game.kind==='quick'?'bestQuick':null;
+ const key=game.kind==='mind'?'bestMind':game.kind==='custom'?'bestCustom':game.kind==='emoji'?'bestEmoji':game.kind==='classic'?'bestClassic':null;
  if(key&&game.total>r[key]){r[key]=game.total;changed.push(key)}
  if(game.bestStreak>r.bestStreak){r.bestStreak=game.bestStreak;changed.push('bestStreak')}
  if(game.count===5&&game.matches===5)r.perfectGames++;
