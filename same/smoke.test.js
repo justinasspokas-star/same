@@ -3,6 +3,8 @@ const assert=require('node:assert/strict');
 const {spawn}=require('node:child_process');
 const net=require('node:net');
 const matchThoughts=require('./match.js');
+const prompts=require('./prompts.js');
+test('300 unique universal prompts',()=>{assert.equal(prompts.length,300);assert.equal(new Set(prompts).size,300);assert.ok(prompts.every(p=>typeof p==='string'&&p.endsWith('.')))});
 const matchingCases=[["banana","banan",true],["basket","basketball",true],["Bananas","banana",true],["basket ball","basketball",true],["basetball","basketball",false],["piza","pizza",true],["PIZZA!","pizza",true],["gray","grey",true],["dog","dogs",true],["horse","house",false],["cat","bat",false],["pear","peach",false],["apple","apply",false],["pizza","pasta",false],["Austria","Australia",false],["Sweden","Switzerland",false],["1","one",true],["1","10",false],["not pizza","pizza",false],["beach","peach",false],["chiken","chicken",true],["chocolat","chocolate",true],["football","american football",false],["","",false],["basketball","basketbal",true]];
 test('smart matching: typos, aliases, plurals and distinct concepts',()=>{for(const [a,b,expected] of matchingCases){assert.equal(matchThoughts(a,b),expected,`${a} / ${b}`);assert.equal(matchThoughts(b,a),expected,`${b} / ${a}`)}});
 test('private spelling suggestions: unique corrections, no ambiguous guesses or valid-word replacement',()=>{for(const [input,expected] of [["banan","banana"],["bana","banana"],["piza","pizza"],["basketbal","basketball"],["chiken","chicken"],["chocolat","chocolate"],["banana",""],["basket",""],["house",""],["cat",""],["",""],["ba",""],["basetball",""],["not pizza",""],["BanAn","banana"],["gray",""],["apple",""],["<script>",""],["peach",""]]){assert.equal(matchThoughts.suggest(input),expected,input)}});
@@ -13,11 +15,11 @@ test('private multiplayer: five rounds, secrecy and correct scoring',async()=>{
  await new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('server did not start')),5000);child.stdout.once('data',()=>{clearTimeout(t);resolve()});child.once('error',reject);child.once('exit',()=>reject(Error('server exited')))});
  const url=`http://127.0.0.1:${port}`;
  const post=async(action,body={})=>{const r=await fetch(`${url}/api/${action}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return [r.status,await r.json()]};
- assert.equal((await fetch(url+'/health')).status,200);assert.equal((await fetch(url+'/')).status,200);assert.equal((await fetch(url+'/hero.webp')).status,200);assert.equal((await fetch(url+'/match.js')).status,200);
+ assert.equal((await fetch(url+'/health')).status,200);assert.equal((await fetch(url+'/')).status,200);assert.equal((await fetch(url+'/hero.webp')).status,200);assert.equal((await fetch(url+'/match.js')).status,200);assert.equal((await fetch(url+'/prompts.js')).status,200);
  const [status,a]=await post('create');assert.equal(status,200);const room=a.room;const [,b]=await post('join',{room});const call=(action,token,extra={})=>post(action,{room,token,...extra});
  assert.equal((await post('join',{room}))[0],409);assert.equal((await call('state','wrong'))[0],403);
  for(let round=0;round<5;round++){
-  const [,s1]=await call('answer',a.token,{round,answer:['banana','basket','Pizza','gray','Pizza'][round]});assert.equal(s1.ownReady,true);assert.equal(s1.otherAnswer,undefined);
+  const [,s1]=await call('answer',a.token,{round,answer:['banana','basket','Pizza','gray','Pizza'][round]});assert.equal(s1.ownReady,true);assert.equal(new Set(s1.questions).size,5);assert.ok(s1.questions.every(q=>prompts.includes(q)));assert.equal(s1.otherAnswer,undefined);
   const [,s2]=await call('state',b.token);assert.equal(s2.otherAnswer,undefined);assert.equal(s2.otherReady,true);
   const [,s3]=await call('reveal',b.token,{round});assert.equal(s3.phase,'answer');
   const [,ready]=await call('answer',b.token,{round,answer:['banan','basketball','pizza','grey','Pasta'][round]});assert.equal(ready.phase,'ready');assert.equal(ready.otherAnswer,undefined);
