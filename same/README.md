@@ -28,3 +28,6 @@ The secret-answer field supports device spellcheck and autocorrect where availab
 
 ## Game experience
 A shared 300-question catalogue powers local, online and daily games. Five questions are sampled without repetition within a game. Results include synchronized card-flip styling, decorative confetti for a match and a Perfect Five title for five matches. Sound and vibration are optional, off by default and stored locally; browser support varies. Reduced-motion preferences are respected. Scoring remains 100 XP per match. No rarity labels or global percentages are awarded without real data; a persistent aggregate store and minimum sample size will be required for those rewards.
+
+## Mobile reveal experience
+Both local and online results now include an optional-to-skip 1.8-second visual 3–2–1 countdown, live round XP, matching-card emphasis and a final match-count meter. Reduced-motion mode skips the countdown. Online clients animate on receiving the revealed state; their countdown timing can differ by network latency/polling. No database or account changes. Final meter shows total matches rather than round order.
