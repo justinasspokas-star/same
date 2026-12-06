@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='same-pwa-v2';
+const CACHE='same-pwa-v3';
 const ASSETS=["/","/index.html","/hero.webp","/match.js","/prompts.js","/rules.js","/mascot.js","/extras.js","/modes.js","/connection.js","/social.js","/collectibles.js","/i18n.js","/pwa.js","/manifest.webmanifest","/brain-192.png","/brain-512.png","/brain-apple-180.png"];
 const PATHS=new Set(ASSETS);
 self.addEventListener('install',event=>{
