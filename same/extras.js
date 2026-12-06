@@ -8,9 +8,26 @@ const table=new Map(cards.map(([q,options])=>[q,Object.freeze(options)]));
 const emojiPrompts=Object.freeze(cards.map(([q])=>q));
 function options(q){return table.get(q)||Object.freeze([])}
 function validEmoji(q,value){return options(q).includes(value)}
+const themeList=Object.freeze([["random","🎲","Random"],["food","🍕","Food Lovers"],["animals","🐾","Animals"],["mood","😜","Emotions & Faces"],["travel","✈️","Travel"],["nature","🌈","Nature"],["sports","🏀","Sports & Games"],["creative","🪄","Fantasy & Fun"],["daily","🏠","Everyday Life"],["social","🤝","Friends & Family"],["culture","🎵","Music & Culture"],["symbols","🔮","Symbols & Colors"]].map(Object.freeze));
+function validTheme(theme){return themeList.some(t=>t[0]===theme)}
 const HISTORY_LIMIT=40;
 function history(previous=[],current=[]){const valid=[...(Array.isArray(previous)?previous:[]),...(Array.isArray(current)?current:[])].filter(q=>typeof q==='string'&&table.has(q));return [...new Set(valid.reverse())].reverse().slice(-HISTORY_LIMIT)}
-function pickEmoji(count=5,previous=[],random=Math.random){const excluded=new Set(history(previous));const fresh=emojiPrompts.filter(q=>!excluded.has(q));const pool=[...(fresh.length>=count?fresh:emojiPrompts)];for(let i=pool.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}const selected=[],used=new Set();for(const q of pool){const c=categories[q];if(used.has(c))continue;selected.push(q);used.add(c);if(selected.length===count)return selected}for(const q of pool){if(!selected.includes(q))selected.push(q);if(selected.length===count)break}return selected}
+function pickEmoji(count=5,previous=[],random=Math.random,theme='random'){
+ const recent=history(previous),excluded=new Set(recent);
+ const source=theme==='random'?emojiPrompts:emojiPrompts.filter(q=>categories[q]===(theme==='symbols'?'random':theme));
+ if(!validTheme(theme)||count<1||count>source.length)return [];
+ const fresh=source.filter(q=>!excluded.has(q));
+ function shuffle(a){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
+ const pool=shuffle(fresh);
+ if(theme!=='random'){
+   // Exhaust unseen cards first, then use least recently played cards.
+   for(const q of recent){if(pool.length>=count)break;if(source.includes(q)&&!pool.includes(q))pool.push(q)}
+   return pool.slice(0,count);
+ }
+ const all=pool.length>=count?pool:shuffle(source),selected=[],used=new Set();
+ for(const q of all){const c=categories[q];if(used.has(c))continue;selected.push(q);used.add(c);if(selected.length===count)return selected}
+ for(const q of all){if(!selected.includes(q))selected.push(q);if(selected.length===count)break}return selected;
+}
 function records(old,game){
  const r=Object.assign({bestClassic:0,bestQuick:0,bestEmoji:0,bestMind:0,bestCustom:0,bestStreak:0,perfectGames:0},old||{});
  const changed=[];
@@ -20,6 +37,6 @@ function records(old,game){
  if(game.count===5&&game.matches===5)r.perfectGames++;
  return {records:r,changed};
 }
-const extra=Object.freeze({emojiPrompts,options,validEmoji,records,categories,history,pickEmoji});
+const extra=Object.freeze({emojiPrompts,options,validEmoji,records,categories,history,pickEmoji,themeList,validTheme});
 if(typeof module==='object'&&module.exports)module.exports=extra;else root.sameExtras=extra;
 })(typeof globalThis==='object'?globalThis:this);

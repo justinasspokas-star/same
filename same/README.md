@@ -64,3 +64,6 @@ The public HTTPS site is installable with a standalone manifest and app icons. U
 
 ## Expanded Emoji Mode
 100 bilingual cards across 11 themes, eight options per card. Five different themes per game when available. The local browser keeps up to 40 recent question IDs; online hosts submit that history and the private room keeps a rolling history for rematches. Only built-in question IDs are accepted; no private answers stored in history. This does not synchronize history across devices or unrelated rooms hosted by someone else.
+
+## Emoji themes
+Emoji Mode now offers Random plus all eleven existing categories, in the same setup screen as device selection. A specific theme stays selected in rematches. In small themed pools, all unseen cards are prioritized; if fewer than five remain, the least recently seen cards are reused. Each individual game still has five distinct questions. Mixed Random games retain five different categories and the 40-card rolling history.
