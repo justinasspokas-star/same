@@ -55,3 +55,6 @@ Five shareable public themed challenges ask players to aim for five matches. Cha
 
 ## Session resilience
 The host's private room URL is now retained in the address bar, enabling refresh recovery in the same browser tab using its saved session token. Starting a local game clears that room URL. Expired or invalid online sessions stop polling and show a restart screen; delayed room creation/join responses are ignored after navigation. Server restarts still remove in-memory rooms.
+
+## Language
+English and Spanish are selectable from the home screen and settings; preference is stored locally, initially using browser language. Built-in prompt IDs stay in English internally and are translated for display, including 300 classic, 30 Mind Reader, 20 emoji, 8 crazy and 10 additional couples prompts. Custom questions and answers are not translated. Spanish-English aliases cover selected common words, not universal translation; English-only autocomplete suggestions are disabled in Spanish. UI localization uses exact labels and dynamic patterns; browser-generated messages may still use device language.
