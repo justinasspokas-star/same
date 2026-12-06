@@ -46,3 +46,6 @@ Mind Reader alternates the actual-answer player and the guessing player over fiv
 
 ## Connection, achievements, themes and rematches
 The result displays a game-only coincidence percentage (not psychological compatibility). Nine achievements are saved locally; earlier XP and matches can qualify, while mode history and prediction counts start with this update. Party Star is a device-level group achievement for a completed party with at least one match. Classic and Quick Match offer eight themes; the others retain their own decks. Online rematch requires both players to opt in and keeps the same room and player tokens, incrementing a game ID to prevent stale requests or duplicate credits. Fresh questions are selected when available; custom cards reuse their deck. Active rooms are still in memory and disappear when the server restarts.
+
+## Social polish
+Optional predictions appear in 20% of eligible five-card typing/emoji games (one round only). They never block reveals or affect XP. Crazy Card replaces a middle prompt in 30% of random classic games, preserving the existing final Mystery Card and scoring. Nicknames are optional, local or shared inside private rooms; online reactions are visible to the other player via state polling and reset each round. No names or reactions are persisted on the server after room expiry. No external services.
