@@ -73,3 +73,6 @@ Quick Match is no longer available. Standard online games use five rounds; Daily
 
 ## Expanded answer equivalence
 Common English/Spanish diminutives, synonyms, regional terms, plurals and abbreviations map to explicit concepts (dog/doggy/doggie/perrito). Distinct answers such as dog/puppy, dog/hot dog and cat/kitten remain separate. This is a conservative dictionary, not unrestricted semantic AI. Emoji matches are unchanged.
+
+## Double SAME
+In five-card Typing and Emoji modes, a matched answer with a curated related question has a 30% chance to unlock one immediate bonus card per game. Both players answer privately; matching gives 200 extra XP. The bonus never changes the five normal matches, streak, combo, mystery card or percentage. No bonus on daily, mind, custom, or party modes. Related emoji cards use existing validated choices. Online rooms enable this feature when both clients advertise support. No new service or database.
